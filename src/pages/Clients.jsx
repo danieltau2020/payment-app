@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { fetchClients, fetchRegions, fetchVillages, supabase } from '../lib/query';
+import { fetchClients, fetchRegions, fetchVillages } from '../lib/query';
+import { supabase } from '../lib/supabase';
 import { formatCurrency } from '../lib/format';
 import { Badge } from '../components/ui';
 import DataTable from '../components/DataTable';
 import Modal from '../components/Modal';
 import { Button, Input, Select, PageHeader } from '../components/ui';
-import { Edit, Plus, Download, Eye } from 'lucide-react';
+import { Edit, Download } from 'lucide-react';
 import { ACCOUNT_STATUS, BANKS } from '../lib/constants';
 import { generateClientListPDF } from '../lib/pdf';
 
@@ -32,6 +33,7 @@ export default function Clients() {
     const r = await fetchRegions();
     setRegions(r);
   }
+
   async function loadVillages(rId) {
     const v = await fetchVillages(rId);
     setVillages(v);
@@ -132,20 +134,24 @@ export default function Clients() {
         searchValue={search}
         searchPlaceholder="Search by name or account number..."
         actions={(row) => (
-          <>
-            <button
-              onClick={() => handleEdit(row)}
-              className="p-1.5 rounded hover:bg-slate-100 text-slate-600"
-              title="Edit bank account"
-            >
-              <Edit className="h-4 w-4" />
-            </button>
-          </>
+          <button
+            onClick={() => handleEdit(row)}
+            className="p-1.5 rounded hover:bg-slate-100 text-slate-600"
+            title="Edit bank account"
+          >
+            <Edit className="h-4 w-4" />
+          </button>
         )}
       />
 
       {/* Edit Bank Account Modal */}
-      {editModal.open && <EditBankAccountModal client={editModal.client} onClose={() => setEditModal({ open: false, client: null })} onSaved={() => { setEditModal({ open: false, client: null }); load(); }} />}
+      {editModal.open && (
+        <EditBankAccountModal
+          client={editModal.client}
+          onClose={() => setEditModal({ open: false, client: null })}
+          onSaved={() => { setEditModal({ open: false, client: null }); load(); }}
+        />
+      )}
     </div>
   );
 }
@@ -166,7 +172,6 @@ function EditBankAccountModal({ client, onClose, onSaved }) {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      // Upsert bank account
       const { error } = await supabase.from('bank_accounts').upsert({
         household_id: client.household_id,
         account_name: data.account_name,
