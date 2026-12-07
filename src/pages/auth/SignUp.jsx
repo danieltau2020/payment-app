@@ -31,7 +31,7 @@ export default function SignUp() {
         <div className="text-center mb-8">
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand-500 text-white font-bold text-2xl mb-4">P</div>
           <h1 className="text-2xl font-bold text-slate-900">Create Account</h1>
-          <p className="text-sm text-slate-500 mt-1">Join the CMCA Payment App</p>
+          <p className="text-sm text-slate-500 mt-1">Join the Payment App</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="card p-6 space-y-4">

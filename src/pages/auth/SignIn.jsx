@@ -36,7 +36,7 @@ export default function SignIn() {
             P
           </div>
           <h1 className="text-2xl font-bold text-slate-900">Welcome Back</h1>
-          <p className="text-sm text-slate-500 mt-1">Sign in to CMCA Payment App</p>
+          <p className="text-sm text-slate-500 mt-1">Sign in to Payment App</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="card p-6 space-y-4">
