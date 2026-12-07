@@ -16,43 +16,51 @@ export const Button = forwardRef(({ variant = 'primary', className, children, ..
 });
 Button.displayName = 'Button';
 
-export function Input({ label, error, icon: Icon, className, ...props }) {
+export const Input = forwardRef(({ label, error, icon: Icon, className, ...props }, ref) => {
   return (
     <div className={className}>
       {label && <label className="label-text">{label}</label>}
       <div className="relative">
         {Icon && <Icon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />}
-        <input className={clsx('input-field', Icon && 'pl-9')} {...props} />
+        <input
+          ref={ref}
+          className={clsx('input-field', Icon && 'pl-9')}
+          {...props}
+        />
       </div>
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
-}
+});
+Input.displayName = 'Input';
 
-export function Select({ label, error, options = [], className, ...props }) {
+export const Select = forwardRef(({ label, error, options = [], className, children, ...props }, ref) => {
   return (
     <div className={className}>
       {label && <label className="label-text">{label}</label>}
-      <select className="input-field" {...props}>
+      <select ref={ref} className="input-field" {...props}>
         <option value="">— Select —</option>
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
+        {children}
       </select>
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
-}
+});
+Select.displayName = 'Select';
 
-export function TextArea({ label, error, className, ...props }) {
+export const TextArea = forwardRef(({ label, error, className, ...props }, ref) => {
   return (
     <div className={className}>
       {label && <label className="label-text">{label}</label>}
-      <textarea className="input-field min-h-[80px]" {...props} />
+      <textarea ref={ref} className="input-field min-h-[80px]" {...props} />
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>
   );
-}
+});
+TextArea.displayName = 'TextArea';
 
 export function Badge({ status, statusMap, children, color }) {
   const config = statusMap?.[status] || { label: children || status, color: 'bg-slate-100 text-slate-700' };
