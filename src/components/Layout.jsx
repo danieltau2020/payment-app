@@ -31,19 +31,31 @@ export default function Layout() {
     navigate('/signin');
   };
 
+  const roleLabel = profile?.role
+    ? profile.role.charAt(0).toUpperCase() + profile.role.slice(1)
+    : '—';
+
   const SidebarContent = () => (
     <>
-      <div className="p-5 border-b border-slate-800">
+      <div className="p-5 border-b border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold">
             P
           </div>
           <div>
             <div className="text-white font-semibold">Payment App</div>
-            <div className="text-xs text-slate-400">CMCA • OTML</div>
+            <div className="text-xs text-slate-400">CR&amp;S • OTML</div>
           </div>
         </div>
+        <button
+          onClick={() => setSidebarOpen(false)}
+          className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800"
+          aria-label="Close menu"
+        >
+          <X className="h-5 w-5" />
+        </button>
       </div>
+
       <nav className="flex-1 overflow-y-auto p-3 space-y-1">
         {NAV_ITEMS.map((item) => (
           <NavLink
@@ -60,11 +72,12 @@ export default function Layout() {
               )
             }
           >
-            <item.icon className="h-5 w-5" />
+            <item.icon className="h-5 w-5 flex-shrink-0" />
             {item.label}
           </NavLink>
         ))}
       </nav>
+
       <div className="p-3 border-t border-slate-800">
         <button
           onClick={handleSignOut}
@@ -78,8 +91,8 @@ export default function Layout() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Mobile sidebar backdrop */}
+    <div className="min-h-screen flex bg-slate-50">
+      {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"
@@ -87,18 +100,19 @@ export default function Layout() {
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar: fixed drawer on mobile, static column on desktop */}
       <aside
         className={clsx(
-          'fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 transform transition-transform lg:translate-x-0 lg:static lg:z-auto',
+          'fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 flex flex-col',
+          'transform transition-transform lg:translate-x-0 lg:static lg:z-auto',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         <SidebarContent />
       </aside>
 
-      {/* Main area */}
-      <div className="lg:pl-0 min-h-screen flex flex-col">
+      {/* Main column */}
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top header */}
         <header className="sticky top-0 z-30 bg-white border-b border-slate-200">
           <div className="flex items-center justify-between px-4 sm:px-6 h-16">
@@ -124,7 +138,7 @@ export default function Layout() {
                   <div className="text-sm font-medium text-slate-900">
                     {profile?.full_name || profile?.email?.split('@')[0]}
                   </div>
-                  <div className="text-xs text-slate-500 capitalize">{profile?.role || 'staff'}</div>
+                  <div className="text-xs text-slate-500">{roleLabel}</div>
                 </div>
                 <ChevronDown className="h-4 w-4 text-slate-400" />
               </button>
@@ -137,7 +151,7 @@ export default function Layout() {
                       <div className="text-sm font-medium text-slate-900 truncate">
                         {profile?.email}
                       </div>
-                      <div className="text-xs text-slate-500 capitalize">{profile?.role}</div>
+                      <div className="text-xs text-slate-500">{roleLabel}</div>
                     </div>
                     <button
                       onClick={handleSignOut}
