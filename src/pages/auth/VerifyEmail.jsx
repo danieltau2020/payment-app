@@ -94,7 +94,7 @@ export default function VerifyEmail() {
         </form>
 
         <p className="text-center text-xs text-slate-400 mt-6">
-          Code expires in 1 hour · Ok Tedi Mining Limited · CMCA
+          Code expires in 1 hour · Ok Tedi Mining Limited
         </p>
       </div>
     </div>
