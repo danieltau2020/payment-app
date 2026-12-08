@@ -27,11 +27,28 @@ export function AuthProvider({ children }) {
   async function loadProfile(userId) {
     try {
       const { data, error } = await supabase
-        .from('profiles').select('*').eq('id', userId).maybeSingle();
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
       if (error) throw error;
-      setProfile(data);
+      // If the row is missing, synthesize from the session so the UI never blanks out
+      setProfile(
+        data || {
+          id: userId,
+          email: session?.user?.email,
+          full_name: session?.user?.user_metadata?.full_name,
+          role: 'staff',
+        }
+      );
     } catch (err) {
       console.error('Profile load error:', err);
+      setProfile({
+        id: userId,
+        email: session?.user?.email,
+        full_name: session?.user?.user_metadata?.full_name,
+        role: 'staff',
+      });
     } finally {
       setLoading(false);
     }
